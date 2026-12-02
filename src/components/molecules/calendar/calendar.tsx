@@ -33,12 +33,8 @@ function cn(...inputs: ClassValue[]) {
 // Constants
 // ----------------------------------------------------------------------
 
-const START_HOUR = 6; // 6 AM
-const END_HOUR = 22; // 10 PM
-const HOURS_COUNT = END_HOUR - START_HOUR;
-
-// Generate time slots
-const TIME_SLOTS = Array.from({ length: HOURS_COUNT + 1 }, (_, i) => START_HOUR + i);
+const DEFAULT_START_HOUR = 6; // 6 AM
+const DEFAULT_END_HOUR = 22; // 10 PM
 
 // ----------------------------------------------------------------------
 // Component
@@ -73,7 +69,17 @@ export const ITCalendar: React.FC<ITCalendarProps> = ({
   maxDate,
   className,
   variant = 'primary',
+  resources,
+  startHour = DEFAULT_START_HOUR,
+  endHour = DEFAULT_END_HOUR,
+  hourHeight = 80,
+  hideToolbar = false,
+  showNowTime = false,
 }) => {
+  const START_HOUR = startHour;
+  const END_HOUR = endHour;
+  const TIME_SLOTS = Array.from({ length: END_HOUR - START_HOUR + 1 }, (_, i) => START_HOUR + i);
+  const toPx = (minutes: number) => (minutes / 60) * hourHeight;
   const { t, dateLocale } = useITTranslation();
   // Determine mode: if onChange provided, assume picker (month) unless specialized
   const mode = modeProp || (onChange ? 'month' : 'week');
@@ -181,8 +187,8 @@ export const ITCalendar: React.FC<ITCalendarProps> = ({
     const duration = differenceInMinutes(end, start);
     
     return {
-      top: `${((startMinutes - dayStartMinutes) / 60) * 80}px`,
-      height: `${(duration / 60) * 80}px`,
+      top: `${toPx(startMinutes - dayStartMinutes)}px`,
+      height: `${toPx(duration)}px`,
     };
   };
 
@@ -295,7 +301,7 @@ export const ITCalendar: React.FC<ITCalendarProps> = ({
     >
       
       {/* Header */}
-      <div 
+      {!hideToolbar && <div 
         className="flex items-center justify-between px-2 py-2 border-b" 
         style={{ 
           backgroundColor: 'var(--it-calendar-bg, #ffffff)',
@@ -378,7 +384,7 @@ export const ITCalendar: React.FC<ITCalendarProps> = ({
             <FaChevronRight size={14} />
           </button>
         </div>
-      </div>
+      </div>}
 
       {/* Content */}
       <div 
@@ -512,19 +518,35 @@ export const ITCalendar: React.FC<ITCalendarProps> = ({
            </div>
         ) : (
           /* Week/Day View (Scheduler) */
-          <div className={cn("flex h-full", mode === 'week' ? "min-w-[800px]" : "w-full")}>
+          (() => {
+            const byResource = mode === 'day' && !!resources?.length;
+            const headerHeight = byResource ? 64 : 40;
+            const columns = byResource
+              ? resources!.map((r) => ({ key: r.id, day: viewDays[0], resource: r }))
+              : viewDays.map((d) => ({ key: d.toISOString(), day: d, resource: undefined as undefined }));
+            const now = new Date();
+            const nowMinutes = now.getHours() * 60 + now.getMinutes();
+            const nowVisible = nowMinutes >= START_HOUR * 60 && nowMinutes <= END_HOUR * 60;
+            const slotDate = (day: Date, hour: number, minute: number) => {
+              const d = new Date(day);
+              d.setHours(hour, minute, 0, 0);
+              return d;
+            };
+            return (
+          <div className={cn("flex", mode === 'week' ? "min-w-[800px]" : byResource ? "w-full" : "w-full")} style={byResource ? { minWidth: `${64 + columns.length * 160}px` } : undefined}>
              {/* Time Sidebar */}
              <div 
-               className="flex-none w-16 pt-10 select-none"
+               className="flex-none w-16 select-none"
                style={{
+                 paddingTop: `${headerHeight}px`,
                  backgroundColor: 'var(--it-calendar-header-hover, #f1f5f9)',
                  borderRight: '1px solid var(--it-calendar-border, #e2e8f0)',
                }}
              >
                {TIME_SLOTS.map((hour) => (
                  hour < END_HOUR && (
-                   <div key={hour} className="h-20 relative text-right pr-2">
-                      <ITText as="span" className="text-xs text-slate-400 dark:text-slate-500 -mt-2 inline-block transform -translate-y-1/2">
+                   <div key={hour} className="relative text-right pr-2" style={{ height: `${hourHeight}px` }}>
+                      <ITText as="span" className="text-xs text-slate-400 dark:text-slate-500 inline-block pt-1">
                         {format(new Date().setHours(hour, 0), 'HH:mm')}
                       </ITText>
                    </div>
@@ -532,19 +554,42 @@ export const ITCalendar: React.FC<ITCalendarProps> = ({
                ))}
              </div>
 
-            {/* Days Columns */}
+            {/* Columns: one per day, or one per resource */}
             <div className="flex flex-1">
-              {viewDays.map((day) => (
+              {columns.map(({ key, day, resource }, colIndex) => (
                 <div 
-                  key={day.toISOString()} 
-                  className="flex-1 min-w-[120px] relative"
-                  style={{ borderRight: '1px solid var(--it-calendar-border, #e2e8f0)' }}
+                  key={key} 
+                  className={cn("flex-1 relative", byResource ? "min-w-[160px]" : "min-w-[120px]")}
+                  style={{ borderRight: colIndex < columns.length - 1 || !byResource ? '1px solid var(--it-calendar-border, #e2e8f0)' : undefined }}
                 >
                   
-                  {/* Day Header */}
+                  {/* Column Header */}
+                  {resource ? (
+                    <div
+                      className="flex items-center gap-3 px-3 sticky top-0 z-10"
+                      style={{
+                        height: `${headerHeight}px`,
+                        backgroundColor: 'var(--it-calendar-bg, #ffffff)',
+                        borderBottom: '1px solid var(--it-calendar-border, #e2e8f0)',
+                      }}
+                    >
+                      {resource.avatar}
+                      <div className="min-w-0">
+                        <ITText as="div" className="text-sm font-semibold truncate" style={{ color: 'var(--it-calendar-header-text, #1e293b)' }}>
+                          {resource.title}
+                        </ITText>
+                        {resource.subtitle && (
+                          <ITText as="div" className="text-xs truncate" style={{ color: 'var(--it-calendar-days-text, #334155)', opacity: 0.7 }}>
+                            {resource.subtitle}
+                          </ITText>
+                        )}
+                      </div>
+                    </div>
+                  ) : (
                   <div 
-                    className="h-10 flex flex-col items-center justify-center sticky top-0 z-10"
+                    className="flex flex-col items-center justify-center sticky top-0 z-10"
                     style={{
+                      height: `${headerHeight}px`,
                       backgroundColor: isToday(day) ? 'var(--it-calendar-today-bg, #eff6ff)' : 'var(--it-calendar-bg, #ffffff)',
                       borderBottom: '1px solid var(--it-calendar-border, #e2e8f0)',
                     }}
@@ -570,6 +615,7 @@ export const ITCalendar: React.FC<ITCalendarProps> = ({
                       {format(day, 'd')}
                     </ITText>
                   </div>
+                  )}
 
                   {/* Slots Grid */}
                   <div className="relative">
@@ -577,51 +623,30 @@ export const ITCalendar: React.FC<ITCalendarProps> = ({
                       hour < END_HOUR && (
                         <div 
                           key={hour} 
-                          className="h-20 relative group"
-                          style={{ borderBottom: '1px dashed var(--it-calendar-border, #e2e8f0)' }}
+                          className="relative group"
+                          style={{ height: `${hourHeight}px`, borderBottom: '1px dashed var(--it-calendar-border, #e2e8f0)' }}
                         >
-                           {/* Slot 00 */}
+                          {[0, 30].map((minute) => (
                            <div 
-                            className="absolute inset-x-0 top-0 h-10 border-b border-transparent hover:border-[var(--it-calendar-today-bg)] hover:bg-[var(--it-calendar-today-bg)] transition-colors cursor-pointer z-0"
-                             onMouseDown={(e) => {
-                                 const d = new Date(day); d.setHours(hour, 0, 0, 0);
-                                 handleMouseDown(d, e);
-                             }}
-                             onMouseEnter={() => {
-                                 const d = new Date(day); d.setHours(hour, 0, 0, 0);
-                                 handleMouseEnter(d);
-                             }}
+                            key={minute}
+                            className={cn(
+                              "absolute inset-x-0 border-b border-transparent hover:border-[var(--it-calendar-today-bg)] hover:bg-[var(--it-calendar-today-bg)] transition-colors cursor-pointer z-0",
+                              minute === 0 ? "top-0" : "bottom-0"
+                            )}
+                             style={{ height: `${hourHeight / 2}px` }}
+                             onMouseDown={(e) => handleMouseDown(slotDate(day, hour, minute), e)}
+                             onMouseEnter={() => handleMouseEnter(slotDate(day, hour, minute))}
                              onClick={() => {
-                               if (!isDraggingRef.current) { 
-                                   const d = new Date(day); d.setHours(hour, 0, 0, 0);
-                                   if (onSlotClick) onSlotClick(d);
-                               }
+                               if (!isDraggingRef.current && onSlotClick) onSlotClick(slotDate(day, hour, minute), resource?.id);
                              }}
                            />
-                           {/* Slot 30 */}
-                           <div 
-                            className="absolute inset-x-0 bottom-0 h-10 hover:border-[var(--it-calendar-today-bg)] hover:bg-[var(--it-calendar-today-bg)] transition-colors cursor-pointer z-0"
-                             onMouseDown={(e) => {
-                                 const d = new Date(day); d.setHours(hour, 30, 0, 0);
-                                 handleMouseDown(d, e);
-                             }}
-                             onMouseEnter={() => {
-                                 const d = new Date(day); d.setHours(hour, 30, 0, 0);
-                                 handleMouseEnter(d);
-                             }}
-                             onClick={() => {
-                               if (!isDraggingRef.current) {
-                                   const d = new Date(day); d.setHours(hour, 30, 0, 0);
-                                   if (onSlotClick) onSlotClick(d);
-                               }
-                             }}
-                           />
+                          ))}
                         </div>
                       )
                     ))}
                     
                     {/* Selection Overlay */}
-                    {dragStart && dragCurrent && isSameDay(dragStart, day) && (
+                    {!byResource && dragStart && dragCurrent && isSameDay(dragStart, day) && (
                          (() => {
                             let start = dragStart;
                             let end = dragCurrent;
@@ -629,10 +654,8 @@ export const ITCalendar: React.FC<ITCalendarProps> = ({
                             const finalEnd = addMinutes(end, 30); // Visual end is end of slot
 
                             const startMinutes = start.getHours() * 60 + start.getMinutes();
-                            const dayStartMinutes = START_HOUR * 60;
-                            const duration = differenceInMinutes(finalEnd, start);
-                            const top = ((startMinutes - dayStartMinutes) / 60) * 80;
-                            const height = (duration / 60) * 80;
+                            const top = toPx(startMinutes - START_HOUR * 60);
+                            const height = toPx(differenceInMinutes(finalEnd, start));
 
                              return (
                                  <div 
@@ -646,14 +669,18 @@ export const ITCalendar: React.FC<ITCalendarProps> = ({
                     {/* Events */}
                     {weekEvents
                       .filter((event) => isSameDay(typeof event.start === 'string' ? parseISO(event.start) : event.start, day))
+                      .filter((event) => !resource || event.resourceId === resource.id)
                       .map((event) => {
                         const style = getEventStyle(event);
+                        const custom = !!event.className && !event.color;
                         return (
                           <div
                             key={event.id}
                              className={cn(
-                               "absolute left-1 right-1 rounded px-2 py-1 text-xs cursor-pointer hover:brightness-95 transition-all shadow-sm overflow-hidden z-20 border-l-4",
-                               !event.color && "bg-[var(--it-calendar-today-bg)] text-[var(--it-calendar-today-text)] border-[var(--it-calendar-selected-bg)]"
+                               "absolute left-1 right-1 rounded px-2 py-1 text-xs cursor-pointer hover:brightness-110 transition-all shadow-sm overflow-hidden z-20",
+                               !custom && "border-l-4",
+                               !event.color && !custom && "bg-[var(--it-calendar-today-bg)] text-[var(--it-calendar-today-text)] border-[var(--it-calendar-selected-bg)]",
+                               event.className
                              )}
                             style={{ 
                               top: style.top, 
@@ -669,30 +696,34 @@ export const ITCalendar: React.FC<ITCalendarProps> = ({
                           >
                             <ITText as="div" className="font-semibold truncate">{event.title}</ITText>
                             <ITText as="div" className="opacity-80 truncate">
-                              {format(typeof event.start === 'string' ? parseISO(event.start) : event.start, 'HH:mm')} - 
-                              {format(typeof event.end === 'string' ? parseISO(event.end) : event.end, 'HH:mm')}
+                              {event.subtitle ?? `${format(typeof event.start === 'string' ? parseISO(event.start) : event.start, 'HH:mm')} - ${format(typeof event.end === 'string' ? parseISO(event.end) : event.end, 'HH:mm')}`}
                             </ITText>
                           </div>
                         );
                       })}
+
+                    {/* Current Time Line */}
+                    {isToday(day) && nowVisible && (
+                      <div 
+                        className="absolute left-0 right-0 border-t-2 border-danger-500 z-30 pointer-events-none"
+                        style={{ top: `${toPx(nowMinutes - START_HOUR * 60)}px` }}
+                      >
+                        {(!byResource || colIndex === 0) && <div className="absolute -left-1.5 -top-1.5 w-3 h-3 bg-danger-500 rounded-full" />}
+                        {showNowTime && (!byResource || colIndex === columns.length - 1) && (
+                          <ITText as="span" className="absolute right-1 -top-2.5 rounded-full bg-danger-500 px-1.5 text-[10px] font-bold text-white leading-4">
+                            {format(now, 'HH:mm')}
+                          </ITText>
+                        )}
+                      </div>
+                    )}
                   </div>
-                  
-                  {/* Current Time Line */}
-                  {isToday(day) && (
-                    <div 
-                      className="absolute left-0 right-0 border-t-2 border-danger-500 z-30 pointer-events-none"
-                      style={{
-                        top: `${((new Date().getHours() * 60 + new Date().getMinutes() - (START_HOUR * 60)) / 60) * 80}px`
-                      }}
-                    >
-                      <div className="absolute -left-1.5 -top-1.5 w-3 h-3 bg-danger-500 rounded-full" />
-                    </div>
-                  )}
 
                 </div>
               ))}
             </div>
           </div>
+            );
+          })()
         )}
       </div>
     </div>

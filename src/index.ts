@@ -186,7 +186,7 @@ import type { ITAvatarProps } from "./components/atoms/avatar/avatar.props";
 import type { ITBadgetProps } from "./components/atoms/badget/badget.props";
 import type { ITBreadcrumbsProps, ITBreadcrumbItem } from "./components/molecules/breadcrumbs/breadcrumbs.props";
 import type { ITButtonProps } from "./components/atoms/button/button.props";
-import type { ITCalendarProps } from "./components/molecules/calendar/calendar.props";
+import type { ITCalendarProps, CalendarEvent, CalendarResource } from "./components/molecules/calendar/calendar.props";
 import type { ITCardProps, ITCardTone } from "./components/molecules/card/card.props";
 import type { ITCheckboxProps } from "./components/atoms/checkbox/checkbox.props";
 import type { ITChipProps } from "./components/atoms/chip/chip.props";
@@ -306,6 +306,8 @@ export {
     ITAlertProps, ITAvatarProps, ITBadgetProps,
     ITBreadcrumbItem, ITBreadcrumbsProps, ITButtonProps,
     ITCalendarProps,
+    CalendarEvent,
+    CalendarResource,
     ITCardProps, ITCardTone, ITCheckboxProps, ITChipProps, ITChipInputProps, ITConfirmDialogProps,
     ITDropdownMenuItem, ITDropdownMenuProps, ITFieldProps, ITMaskedInputProps, ITMultiSelectOption, ITMultiSelectProps,
     ITDataTableFetchParams, ITDataTableProps, ITDataTableResponse, ITDatePickerProps,
