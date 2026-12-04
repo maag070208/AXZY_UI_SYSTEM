@@ -817,6 +817,24 @@ export default function ITThemeProvider({
         --color-info-50: color-mix(in srgb, var(--color-info) 10%, #08141f);
         --color-info-100: color-mix(in srgb, var(--color-info) 20%, #08141f);
         --color-info-200: color-mix(in srgb, var(--color-info) 35%, #08141f);
+
+        /* Tonos de texto de los colores de estado: en oscuro se aclaran (mezclados con negro
+           quedaban texto oscuro sobre el fondo -100 oscuro; p. ej. insignias "warning"). */
+        --color-success-700: color-mix(in srgb, var(--color-success) 80%, #ffffff);
+        --color-success-800: color-mix(in srgb, var(--color-success) 65%, #ffffff);
+        --color-success-900: color-mix(in srgb, var(--color-success) 50%, #ffffff);
+        --color-danger-700: color-mix(in srgb, var(--color-danger) 80%, #ffffff);
+        --color-danger-800: color-mix(in srgb, var(--color-danger) 65%, #ffffff);
+        --color-danger-900: color-mix(in srgb, var(--color-danger) 50%, #ffffff);
+        --color-warning-700: color-mix(in srgb, var(--color-warning) 80%, #ffffff);
+        --color-warning-800: color-mix(in srgb, var(--color-warning) 65%, #ffffff);
+        --color-warning-900: color-mix(in srgb, var(--color-warning) 50%, #ffffff);
+        --color-info-700: color-mix(in srgb, var(--color-info) 80%, #ffffff);
+        --color-info-800: color-mix(in srgb, var(--color-info) 65%, #ffffff);
+        --color-info-900: color-mix(in srgb, var(--color-info) 50%, #ffffff);
+        --color-ternary-700: color-mix(in srgb, var(--color-ternary) 80%, #ffffff);
+        --color-ternary-800: color-mix(in srgb, var(--color-ternary) 65%, #ffffff);
+        --color-ternary-900: color-mix(in srgb, var(--color-ternary) 50%, #ffffff);
       }
 
       /* Force dark mode class overrides for common backgrounds, borders, and texts */
