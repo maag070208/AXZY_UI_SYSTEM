@@ -287,6 +287,10 @@ export default function ITSearchSelect({
               ref={panelRef}
               data-it-floating="true"
               style={panelStyle}
+              // Sin esto, el mousedown sobre una opción le quita el foco al input; a los
+              // 200 ms el blur deja de filtrar, la lista vuelve a ser la completa y el
+              // click (si el botón se sostiene un poco) cae sobre OTRA opción.
+              onMouseDown={(e) => e.preventDefault()}
               className="bg-white dark:bg-slate-900 border border-secondary-200 dark:border-slate-800 rounded-lg shadow-xl overflow-hidden animate-in fade-in zoom-in duration-200 origin-top"
             >
             <div className="max-h-60 overflow-y-auto">
