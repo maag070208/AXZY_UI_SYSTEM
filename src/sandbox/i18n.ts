@@ -427,7 +427,7 @@ export const sandboxMessages: ITMessagesByLocale = {
       "Barra e indicador secuencial de pasos para completar procesos guiados complejos.",
     "showcase.nav.stepValidate": "Validar Identidad",
     "showcase.nav.stepValidateBody":
-      "Paso 1: Sube tu documento de identidad oficial.",
+      "Paso 1: Carga tu documento de identidad oficial.",
     "showcase.nav.stepKyc": "Cargar KYC",
     "showcase.nav.stepKycBody":
       "Paso 2: Rellena tus datos fiscales y origen de fondos.",
@@ -874,7 +874,7 @@ export const sandboxMessages: ITMessagesByLocale = {
       "Actualiza tu información personal y datos de contacto",
     "showcase.pages.crumbAccount": "Cuenta",
     "showcase.pages.profilePhoto": "Foto de perfil",
-    "showcase.pages.uploadImage": "Subir imagen",
+    "showcase.pages.uploadImage": "Cargar imagen",
     "showcase.pages.personalInformation": "Información personal",
     "showcase.pages.firstName": "Nombre",
     "showcase.pages.lastName": "Apellidos",
@@ -933,7 +933,7 @@ export const sandboxMessages: ITMessagesByLocale = {
     "showcase.forms.inputTimeLabel": "Hora de Turno",
     "showcase.forms.inputTimePlaceholder": "Elige una hora",
     "showcase.forms.inputToggleLabel": "Habilitar Notificaciones",
-    "showcase.forms.inputFileLabel": "Subir Documento",
+    "showcase.forms.inputFileLabel": "Cargar documento",
     "showcase.forms.tabText": "Texto",
     "showcase.forms.tabPassword": "Contraseña",
     "showcase.forms.tabForm": "Formulario",
@@ -1008,7 +1008,7 @@ export const sandboxMessages: ITMessagesByLocale = {
     "showcase.forms.fileName": "Nombre:",
     "showcase.forms.fileSize": "Tamaño:",
     "showcase.forms.fileType": "Tipo:",
-    "showcase.forms.forceUploadState": "Forzar Estado de Subida",
+    "showcase.forms.forceUploadState": "Forzar estado de carga",
     "showcase.forms.wysiwygDesc":
       "Editor WYSIWYG ligero sin dependencias externas: negrita, itálica, subrayado, marcador amarillo y listas. Implementado a mano sobre Selection/Range (sin execCommand).",
     "showcase.forms.articleContent": "Contenido del artículo",

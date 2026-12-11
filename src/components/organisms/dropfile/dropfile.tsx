@@ -34,7 +34,7 @@ export { FileTypeEnum, UploadStatus } from "./dropfile.props";
  * ```tsx
  * <ITDropfile
  *   view="button"
- *   buttonLabel="Subir archivos"
+ *   buttonLabel="Cargar archivos"
  *   onFileSelect={(file) => setSelectedFile(file)}
  * />
  * ```
@@ -208,7 +208,7 @@ const ITDropfile: React.FC<ITDropfileProps> = ({
     );
   };
 
-  /** Subida automática: corre `onSubmit` al elegir el archivo y sigue su estado. */
+  /** Carga automática: corre `onSubmit` al elegir el archivo y sigue su estado. */
   const runAutoUpload = async (file: File) => {
     setIsConfirmed(true);
     setUploadStatus(UploadStatus.UPLOADING);
@@ -218,7 +218,7 @@ const ITDropfile: React.FC<ITDropfileProps> = ({
       setUploadStatus(UploadStatus.UPLOADED);
     } catch (error) {
       setUploadStatus(UploadStatus.ERROR);
-      console.error("Error al subir archivo:", error);
+      console.error("Error al cargar archivo:", error);
     }
   };
 
@@ -289,7 +289,7 @@ const ITDropfile: React.FC<ITDropfileProps> = ({
         setUploadStatus(UploadStatus.UPLOADED);
       } catch (error) {
         setUploadStatus(UploadStatus.ERROR);
-        console.error("Error al subir archivo:", error);
+        console.error("Error al cargar archivo:", error);
       }
     }
   };

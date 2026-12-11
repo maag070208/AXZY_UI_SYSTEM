@@ -1512,8 +1512,8 @@ export const DropfileShowcase = () => {
             onChange={(e: any) => setStatus(e.target.value)}
             options={[
               { label: "Pendiente", value: "pendiente" },
-              { label: "Subiendo (Uploading)", value: "subiendo" },
-              { label: "Subido (Uploaded)", value: "subido" },
+              { label: "Cargando (Uploading)", value: "subiendo" },
+              { label: "Cargado (Uploaded)", value: "subido" },
               { label: "Error", value: "error" }
             ]}
           />
@@ -1521,33 +1521,33 @@ export const DropfileShowcase = () => {
       }
       doc={{
         summary:
-          "Zona de carga por arrastrar y soltar con previsualización, badge de estado y flujo seleccionar-confirmar-subir.",
+          "Zona de carga por arrastrar y soltar con previsualización, badge de estado y flujo seleccionar-confirmar-cargar.",
         description:
           "Admite tipos MIME configurables, vista previa de imágenes y dos presentaciones: la zona de drop inline o un botón que la abre dentro de un ITDialog.",
         examples: [
           '<ITDropfile onFileSelect={setFile} onSubmit={(file) => upload(file)} acceptedFileTypes={[FileTypeEnum.PDF, FileTypeEnum.XLSX]} />',
           '<ITDropfile onFileSelect={setFile} uploadStatus={status} onStatusChange={setStatus} showStatusBadge />',
-          '<ITDropfile view="button" buttonLabel="Subir archivo" onFileSelect={setFile} />',
+          '<ITDropfile view="button" buttonLabel="Cargar archivo" onFileSelect={setFile} />',
         ],
         props: [
           { name: "onFileSelect", type: "(file: File | null) => void", required: true, description: "Se llama al confirmar o limpiar la selección (null al cancelar)." },
           { name: "onSubmit", type: "(file: File) => void", description: "Se llama al confirmar el archivo para subirlo." },
           { name: "onCancel", type: "() => void", description: "Se llama cuando el usuario cancela la selección actual." },
           { name: "acceptedFileTypes", type: "FileTypeEnum[]", default: "[PDF, XLS, XLSX, JPG, PNG, JPEG]", description: "Tipos MIME aceptados." },
-          { name: "uploadStatus", type: "UploadStatus", description: "Estado controlado; sin él el componente gestiona el suyo (pendiente, subiendo, subido, error)." },
-          { name: "onStatusChange", type: "(status: UploadStatus) => void", description: "Se llama en cada cambio de estado de subida." },
+          { name: "uploadStatus", type: "UploadStatus", description: "Estado controlado; sin él el componente gestiona el suyo (pendiente, cargando, cargado, error)." },
+          { name: "onStatusChange", type: "(status: UploadStatus) => void", description: "Se llama en cada cambio de estado de carga." },
           { name: "showStatusBadge", type: "boolean", default: "true", description: "Muestra el badge de estado sobre la previsualización." },
-          { name: "initialPreviewUrl", type: "string | null", description: "Previsualización inicial; si existe se asume el estado subido." },
+          { name: "initialPreviewUrl", type: "string | null", description: "Previsualización inicial; si existe se asume el estado cargado." },
           { name: "view", type: '"drop" | "button"', default: '"drop"', description: "Presentación: zona de drop inline o botón que abre la zona en un modal." },
-          { name: "buttonLabel", type: "string", default: '"Subir archivo"', description: "Etiqueta del botón cuando view es button y aún no hay archivo." },
+          { name: "buttonLabel", type: "string", default: '"Cargar archivo"', description: "Etiqueta del botón cuando view es button y aún no hay archivo." },
           { name: "modalTitle", type: "string", description: "Título del modal; si falta usa buttonLabel." },
           { name: "contentClassName", type: "string", description: "Clases adicionales del área de previsualización." },
           { name: "containerClassName", type: "string", description: "Clases adicionales del contenedor externo." },
         ],
         notes: [
-          "Flujo de tres pasos: al soltar el archivo queda pendiente, al confirmar pasa a subiendo y tras una simulación de 1.5 s a subido.",
+          "Flujo de tres pasos: al soltar el archivo queda pendiente, al confirmar pasa a cargando y tras una simulación de 1.5 s a cargado.",
           "Un archivo fuera de acceptedFileTypes muestra un alert y reinicia la selección.",
-          "Con view button, el modal se cierra y la selección se limpia 900 ms después de una subida correcta, listo para el siguiente archivo.",
+          "Con view button, el modal se cierra y la selección se limpia 900 ms después de una carga correcta, listo para el siguiente archivo.",
           "La vista previa embebida de PDF está deshabilitada: los PDF muestran el icono de documento.",
         ],
       }}

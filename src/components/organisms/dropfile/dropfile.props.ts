@@ -31,8 +31,8 @@ export interface ITDropfileProps {
   /** Called when the user confirms and submits the file. With `autoUpload`, it runs right after selection and may return a promise that drives the status. */
   onSubmit?: (file: File) => void | Promise<void>;
   /**
-   * Sube en cuanto se elige el archivo, sin paso de confirmar. Usa `onSubmit` como la subida:
-   * el estado pasa a subiendo y luego a subido, o a error si la promesa falla.
+   * Carga en cuanto se elige el archivo, sin paso de confirmar. Usa `onSubmit` como la carga:
+   * el estado pasa a cargando y luego a cargado, o a error si la promesa falla.
    * @default false
    */
   autoUpload?: boolean;
@@ -63,7 +63,7 @@ export interface ITDropfileProps {
    * @default "drop"
    */
   view?: "drop" | "button";
-  /** Label for the trigger button when `view="button"` and no file is selected yet. @default "Subir archivo" */
+  /** Label for the trigger button when `view="button"` and no file is selected yet. @default "Cargar archivo" */
   buttonLabel?: string;
   /** Title of the modal opened when `view="button"`. Defaults to `buttonLabel`. */
   modalTitle?: string;

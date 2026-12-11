@@ -99,10 +99,10 @@ const es: ITMessages = {
   // -------------------------------------------------------------- organisms
   "confirmDialog.title": "Confirmar acción",
   "confirmDialog.message": "¿Estás seguro de que deseas continuar?",
-  "dropfile.upload": "Subir archivo",
+  "dropfile.upload": "Cargar archivo",
   "dropfile.status.pending": "Pendiente",
-  "dropfile.status.uploading": "Subiendo...",
-  "dropfile.status.uploaded": "Subido",
+  "dropfile.status.uploading": "Cargando...",
+  "dropfile.status.uploaded": "Cargado",
   "dropfile.status.error": "Error",
   "dropfile.dropHere": "¡Suelta aquí!",
   "dropfile.clickOrDrag": "Haz clic o arrastra",
