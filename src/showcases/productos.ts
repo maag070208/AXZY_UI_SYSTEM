@@ -332,9 +332,32 @@ export const PRODUCTOS: Producto[] = [
     tipo: "Sistema escolar",
     descripcion:
       "Sistema de gestión escolar de punta a punta: alumnos, expediente y kardex, grupos, calificaciones, colegiaturas, exámenes en línea, asistencia e indicadores.",
+    detalle:
+      "Administra una institución educativa completa: altas, bajas y reingresos de alumnos con su expediente documental y kardex, cursos, grupos e inscripciones, calificaciones, colegiaturas y pagos, exámenes en línea, asistencia y avisos. El tablero de inicio cruza todo en indicadores por ciclo, nivel, curso y grupo: alumnos inscritos, ocupación de grupos, promedio general, adeudo vencido e ingresos contra gastos. Los permisos combinan roles dinámicos con reglas por atributo, y cada acción queda en bitácora.",
+    caracteristicas: [
+      "Alumnos con expediente documental, kardex, bajas y reingresos.",
+      "Cursos, grupos con horario y cupo, inscripciones y calificaciones.",
+      "Cobranza: cargos por concepto, colegiaturas, recargos, pagos y planes de pago.",
+      "Exámenes en línea, asistencia, notificaciones y migración de históricos por CSV.",
+      "Indicadores ejecutivos e ingresos contra gastos por ciclo escolar.",
+    ],
     stack: ["Express", "Prisma", "PostgreSQL", "React", "Redux Toolkit", "AXZY UI System", "Playwright"],
+    ficha: [
+      { etiqueta: "API", valor: "Express 4 + TypeScript + Prisma + PostgreSQL + Zod" },
+      { etiqueta: "Web", valor: "React 19 + Vite + Redux Toolkit con AXZY UI System" },
+      { etiqueta: "Acceso", valor: "JWT con refresh rotado; RBAC dinámico + alcances + ABAC, con bitácora" },
+      { etiqueta: "Pruebas", valor: "Playwright: unitarias, de contrato y de navegador en CI" },
+      { etiqueta: "Idiomas", valor: "Español e inglés" },
+      { etiqueta: "Estado", valor: "En producción para un instituto técnico" },
+    ],
+    nota: "Capturas del sistema en producción con los datos de demostración: inicio, cobranza y grupos.",
     gradiente: "from-indigo-500 to-primary-600",
     icono: "school",
+    capturas: [
+      { src: "/productos/cyc-inicio.webp", titulo: "Inicio: indicadores del ciclo e ingresos contra gastos" },
+      { src: "/productos/cyc-cobranza.webp", titulo: "Cobranza: cargos, pagos y conceptos de cobro" },
+      { src: "/productos/cyc-grupos.webp", titulo: "Grupos: curso, profesor, horario y cupo" },
+    ],
   },
   {
     id: "cuotas",
@@ -342,8 +365,30 @@ export const PRODUCTOS: Producto[] = [
     tipo: "App web",
     descripcion:
       "Control de cobranza a pagos: cuentas por cliente con enganche y plan semanal, catorcenal o mensual, calendario de cobros, vencidos y recordatorios automáticos.",
+    detalle:
+      "Lleva quién le debe al negocio y cuánto. Una cuenta junta los productos del catálogo que se le asignan a un cliente, el enganche y el plan de pagos; al crearla se generan las cuotas. Los pagos se aplican a las cuotas más antiguas primero, con abonos parciales, y la cuenta se bloquea durante la captura para que dos registros simultáneos no se pisen. Una vez al día manda recordatorios antes, el día y después del vencimiento por correo, SMS o WhatsApp, sin duplicar avisos aunque el proceso corra dos veces. El cliente tiene su propio portal con saldo, próximo pago y calendario.",
+    caracteristicas: [
+      "Inicio con por cobrar, vencido, vence hoy, próximos 7 días y cobrado del mes.",
+      "Calendario de cobros por semana, con los vencidos marcados.",
+      "Cuentas con enganche y plan semanal, catorcenal o mensual; pagos a las cuotas más antiguas.",
+      "Recordatorios automáticos por correo, SMS y WhatsApp, con textos editables.",
+      "Roles de administrador y oficina, y portal del cliente para ver su saldo.",
+    ],
     stack: ["Node.js", "Express", "Prisma", "PostgreSQL", "React", "AXZY UI System"],
+    ficha: [
+      { etiqueta: "API", valor: "Node + Express + Prisma sobre PostgreSQL" },
+      { etiqueta: "Web", valor: "React 19 + Vite + Tailwind CSS v4 con AXZY UI System" },
+      { etiqueta: "Planes", valor: "Semanal, catorcenal o mensual, N pagos, con enganche opcional" },
+      { etiqueta: "Avisos", valor: "Correo (Resend), SMS y WhatsApp, con llave única por aviso" },
+      { etiqueta: "Roles", valor: "Administrador, oficina y cliente (portal /mi-cuenta)" },
+    ],
+    nota: "Capturas de la app en local con datos de demostración: inicio, calendario de cobros y cuentas.",
     gradiente: "from-green-500 to-emerald-600",
     icono: "money",
+    capturas: [
+      { src: "/productos/cuotas-inicio.webp", titulo: "Inicio: por cobrar, vencidos y cobros de hoy" },
+      { src: "/productos/cuotas-cobros.webp", titulo: "Calendario de cobros de la semana" },
+      { src: "/productos/cuotas-cuentas.webp", titulo: "Cuentas con productos, saldo, próximo pago y plan" },
+    ],
   },
 ];
