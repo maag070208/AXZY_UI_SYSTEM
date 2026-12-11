@@ -1,5 +1,4 @@
 import {
-  FaBoxes,
   FaCheck,
   FaCut,
   FaDesktop,
@@ -39,6 +38,5 @@ export default function ProductoIcono({
   if (icono === "money") return <FaMoneyBillWave size={size} />;
   if (icono === "bag") return <FaShoppingBag size={size} />;
   if (icono === "school") return <FaGraduationCap size={size} />;
-  if (icono === "boxes") return <FaBoxes size={size} />;
   return <FaDesktop size={size} />;
 }

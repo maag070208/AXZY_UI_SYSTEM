@@ -61,8 +61,8 @@ export interface Producto {
     | "clock"
     | "money"
     | "bag"
-    | "school"
-    | "boxes";
+    | "school";
+
   /** Capturas de la app real. Sin capturas no hay pantalla de detalle. */
   capturas?: CapturaProducto[];
 }
@@ -345,25 +345,5 @@ export const PRODUCTOS: Producto[] = [
     stack: ["Node.js", "Express", "Prisma", "PostgreSQL", "React", "AXZY UI System"],
     gradiente: "from-green-500 to-emerald-600",
     icono: "money",
-  },
-  {
-    id: "stock",
-    nombre: "Stock",
-    tipo: "En desarrollo",
-    descripcion:
-      "Inventario para almacenes: qué hay, dónde está, cuánto y quién lo movió. API en Kotlin, app de piso para recibir, mover y contar, y web de administración.",
-    stack: ["Kotlin", "Spring Boot", "Kotlin Multiplatform", "React", "AXZY UI System"],
-    gradiente: "from-slate-500 to-primary-600",
-    icono: "boxes",
-  },
-  {
-    id: "agentdeck",
-    nombre: "AgentDeck",
-    tipo: "Proyecto personal",
-    descripcion:
-      "Un Kyocera de 2012 convertido en widget de IA de bolsillo: vibra cuando un agente de código me necesita y muestra cuotas y suscripciones, con preguntas en lenguaje natural.",
-    stack: ["Node.js", "Android 4.0", "ES5", "DeepSeek"],
-    gradiente: "from-fuchsia-500 to-purple-600",
-    icono: "mobile",
   },
 ];
