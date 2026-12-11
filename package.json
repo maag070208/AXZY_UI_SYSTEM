@@ -48,7 +48,8 @@
     "docs:llm": "pnpm ext:catalog && node scripts/build-llm-docs.mjs && node scripts/build-ai-bundle.mjs",
     "docs:ai": "node scripts/build-ai-bundle.mjs",
     "docs:json-renderer": "node scripts/build-json-renderer-docs.mjs",
-    "schema:check": "node scripts/json-renderer/check.mjs"
+    "schema:check": "node scripts/json-renderer/check.mjs",
+    "deploy:ftp": "./scripts/deploy-ftp.sh"
   },
   "dependencies": {
     "clsx": "^2.1.1",

@@ -51,7 +51,18 @@ export interface Producto {
   /** Clases Tailwind del degradado (literales, para que Tailwind las vea). */
   gradiente: string;
   /** Ícono del producto. */
-  icono: "desktop" | "terminal" | "layers" | "check";
+  icono:
+    | "desktop"
+    | "terminal"
+    | "layers"
+    | "check"
+    | "mobile"
+    | "scissors"
+    | "clock"
+    | "money"
+    | "bag"
+    | "school"
+    | "boxes";
   /** Capturas de la app real. Sin capturas no hay pantalla de detalle. */
   capturas?: CapturaProducto[];
 }
@@ -72,36 +83,37 @@ export const PRODUCTOS: Producto[] = [
   {
     id: "checkapp",
     nombre: "CheckApp",
-    tipo: "App web",
+    tipo: "Web + app móvil",
     descripcion:
-      "Panel administrativo para la operación de seguridad: clientes, guardias, puntos de control con QR, rondas, incidencias y mantenimiento, con analítica de desempeño.",
+      "Plataforma de operación para empresas de seguridad: rondas con QR y GPS, evidencia multimedia, control de accesos y reportes en vivo, con una app que funciona sin señal.",
     detalle:
-      "Cubre la operación diaria de una empresa de seguridad: alta de clientes con sus ubicaciones, puntos de control con QR —se imprimen en lote por cliente y zona—, asignación de guardias, rutas programadas y supervisión de las rondas. Cada recorrido queda registrado con su cronología, y sobre esos datos se calcula la analítica de desempeño por rango de fechas: eventos e incidencias, puntos escaneados, rondas incompletas y puntos omitidos. Suma kardex, mantenimiento, incidencias y la configuración del sistema.",
+      "Conecta a administración, jefes de turno, guardias y residentes en una sola operación. El guardia escanea el QR físico de cada punto y la app valida ubicación, hora y evidencia (fotos y notas de voz); si no hay señal, todo se guarda en el teléfono y se sincroniza solo al volver la red. La consola web centraliza el monitoreo en vivo —rondas, guardias, incidencias y alertas de rondas estancadas—, los puntos de control, residentes y pases, la bitácora de accesos, vehículos, avisos y la cobranza, con una auditoría cronológica lista para el cliente.",
     caracteristicas: [
-      "Directorio de clientes con sus ubicaciones, contactos y estados (activos e inactivos).",
-      "Puntos de control con QR: impresión masiva filtrando por cliente y zona.",
-      "Supervisión de rondas: filtros por cliente, guardia y fecha, con la cronología de cada recorrido y su estado.",
-      "Analítica de seguridad: eventos/incidencias, puntos escaneados, rondas incompletas y puntos omitidos.",
-      "Módulos de guardias, rutas programadas, incidencias, kardex, mantenimiento, usuarios y configuración.",
+      "Rondas con QR + GPS: no se puede marcar un punto sin estar ahí.",
+      "Modo offline: escaneo, evidencias e incidencias sin internet, con botón Sync y sin duplicados.",
+      "Monitoreo en vivo: rondas activas y estancadas, guardias en turno, cobertura de rutas e incidencias.",
+      "Control de accesos: residentes, pases QR, vehículos y bitácora de entradas y salidas con evidencia.",
+      "Finanzas y morosidad, avisos a la comunidad, mantenimiento y entrega de turno.",
     ],
-    stack: ["Node.js", "React", "Deploy"],
+    stack: ["React Native", "React", "Express", "Prisma", "Ably", "AXZY UI System"],
     ficha: [
-      { etiqueta: "Módulos", valor: "Inicio, clientes, guardias, ubicaciones, rutas, rondas, incidencias, kardex, mantenimiento, programación, usuarios y sistema" },
-      { etiqueta: "Puntos de control", valor: "Cada ubicación tiene su QR, con impresión masiva por cliente y zona" },
-      { etiqueta: "Supervisión", valor: "Historial de rondas con cronología por guardia y estado (activas / historial)" },
-      { etiqueta: "Analítica", valor: "Eventos, puntos escaneados, rondas incompletas y puntos omitidos por rango de fechas" },
-      { etiqueta: "Acceso", valor: "Login con sesión y usuario administrador" },
+      { etiqueta: "Interfaces", valor: "Consola web y app móvil, conectadas a la misma operación" },
+      { etiqueta: "Roles", valor: "Administración, jefe de turno, guardia y residente" },
+      { etiqueta: "Rondas", valor: "Rutas secuenciales con QR físico, validación GPS y evidencia multimedia" },
+      { etiqueta: "Sin señal", valor: "Offline-first con sincronización automática (v2.1)" },
+      { etiqueta: "Accesos", valor: "Residentes, pases QR, vehículos y bitácora con evidencia" },
       { etiqueta: "Estado", valor: "En línea en checkapp.axzy.dev" },
     ],
-    nota: "Capturas del panel en línea: analítica de seguridad, historial de rondas e impresión de QRs.",
+    nota: "Pantallas actuales publicadas en checkapp.axzy.dev: la landing, el monitoreo en vivo, la bitácora de accesos y la app del guardia.",
     enlace: "https://checkapp.axzy.dev/",
     enlaceTexto: "Abrir CheckApp",
     gradiente: "from-emerald-500 to-cyan-500",
     icono: "check",
     capturas: [
-      { src: "/productos/checkapp-analitica.webp", titulo: "Analítica de seguridad: indicadores y gráficas por rango de fechas" },
-      { src: "/productos/checkapp-rondas.webp", titulo: "Historial de rondas: cronología, estado y control por guardia" },
-      { src: "/productos/checkapp-qrs.webp", titulo: "Impresión masiva de QRs de los puntos de control" },
+      { src: "/productos/checkapp-landing.webp", titulo: "Landing: rondas con QR y GPS, offline + sync" },
+      { src: "/productos/checkapp-monitoreo.webp", titulo: "Monitoreo en vivo: rondas, guardias, incidencias y alertas" },
+      { src: "/productos/checkapp-accesos.webp", titulo: "Bitácora de accesos: cada entrada y salida con su evidencia" },
+      { src: "/productos/checkapp-app-guardia.webp", titulo: "App del guardia: su ronda, accesos rápidos y Sync" },
     ],
   },
   {
@@ -175,5 +187,183 @@ export const PRODUCTOS: Producto[] = [
       { src: "/productos/axzy-auth.webp", titulo: "Auth y respuesta en la misma pantalla" },
       { src: "/productos/axzy-cli.webp", titulo: "CLI: corre el request y reporta cada assert" },
     ],
+  },
+  {
+    id: "axzy-barber",
+    nombre: "AXZY Barber",
+    tipo: "SaaS",
+    descripcion:
+      "Plataforma para barberías: los clientes agendan y pagan en la web, y dueños y barberos administran la agenda, los cobros y los clientes desde la app.",
+    detalle:
+      "Una barbería se registra, pone su pin en el mapa y queda en el directorio. Sus clientes la encuentran por ciudad o cercanía, eligen servicio, barbero y horario, y pagan con Mercado Pago o en efectivo; reciben su ticket con QR y un recordatorio unas horas antes. Del otro lado, dueños y barberos llevan la agenda del día, los cobros, las inasistencias, promociones y membresías desde una app multiplataforma. El acceso es con el celular (código por SMS) o con Google.",
+    caracteristicas: [
+      "Directorio de barberías por ciudad y cercanía, con mapa y página pública de cada barbería.",
+      "Reserva en tres pasos: servicio, barbero y horario, con pago en línea (Mercado Pago) o en efectivo.",
+      "Ticket de la cita con QR, confirmación, cancelación y recordatorio por correo.",
+      "App del personal: agenda, cobros, clientes, inasistencias, promociones y membresías.",
+      "Entrada con código por SMS o con Google; tema claro y oscuro en toda la web.",
+    ],
+    stack: ["Go", "Kotlin Multiplatform", "React", "PostgreSQL", "Mercado Pago", "AXZY UI System"],
+    ficha: [
+      { etiqueta: "API", valor: "Go (chi + pgx + goose) sobre PostgreSQL, en Railway" },
+      { etiqueta: "App del personal", valor: "Kotlin Multiplatform + Compose Multiplatform (Android e iOS)" },
+      { etiqueta: "Web de clientes", valor: "React con componentes de AXZY UI System" },
+      { etiqueta: "Pagos", valor: "Mercado Pago (Checkout Pro) con webhook firmado, o efectivo" },
+      { etiqueta: "Avisos", valor: "Códigos por SMS y correos transaccionales con Resend" },
+      { etiqueta: "Estado", valor: "En línea en barber.axzy.dev" },
+    ],
+    nota: "Capturas actuales de barber.axzy.dev: portada, directorio y la página de la barbería de demostración.",
+    enlace: "https://barber.axzy.dev/",
+    enlaceTexto: "Abrir AXZY Barber",
+    gradiente: "from-amber-500 to-orange-600",
+    icono: "scissors",
+    capturas: [
+      { src: "/productos/barber-inicio.webp", titulo: "Portada para dueños: cobrado, clientes que regresan y faltas evitadas" },
+      { src: "/productos/barber-directorio.webp", titulo: "Directorio: barberías por nombre, colonia o ubicación" },
+      { src: "/productos/barber-barberia.webp", titulo: "Página de la barbería: servicios, barberos y reserva en línea" },
+    ],
+  },
+  {
+    id: "checklab",
+    nombre: "CheckLab",
+    tipo: "App web",
+    descripcion:
+      "Sistema de RH y registro de jornada: checadas desde relojes y teletrabajo, asistencia, horarios, tiempo extra y prenómina, pensado para el registro electrónico de 2027.",
+    detalle:
+      "Nació del módulo de Recursos Humanos de un ERP y se separó como producto propio, multi-empresa. Junta en un solo lugar el expediente del personal, los relojes checadores y el teletrabajo: cada checada queda registrada sin poder alterarse, cualquier corrección deja quién, cuándo y por qué, y el trabajador puede revisar su propia jornada. Sobre esos registros calcula retardos, faltas y horas extra según el horario de cada persona, y arma la prenómina.",
+    caracteristicas: [
+      "Inicio con la asistencia del día: a tiempo, con retardo y sin llegar.",
+      "Relojes checadores con sincronización, roster y diferencias por persona.",
+      "Mi jornada: el trabajador registra y revisa su propio día, también en teletrabajo.",
+      "Horarios por persona, aprobación de tiempo extra y prenómina.",
+      "Expediente del personal, departamentos, roles, auditoría y notificaciones.",
+    ],
+    stack: ["Node.js", "Express", "Prisma", "PostgreSQL", "React", "AXZY UI System"],
+    ficha: [
+      { etiqueta: "API", valor: "Express + Prisma sobre PostgreSQL" },
+      { etiqueta: "Web", valor: "React + Vite con componentes de AXZY UI System" },
+      { etiqueta: "Clientes", valor: "Multi-empresa: cada cliente ve solo a su personal" },
+      { etiqueta: "Registros", valor: "Checadas de solo escritura, con historial de correcciones y export con SHA-256" },
+      { etiqueta: "Tiempo real", valor: "Avisos con Ably" },
+      { etiqueta: "Estado", valor: "En línea en checklab.axzy.dev" },
+    ],
+    nota: "Pantallas actuales publicadas en checklab.axzy.dev, con la empresa de demostración.",
+    enlace: "https://checklab.axzy.dev/",
+    enlaceTexto: "Abrir CheckLab",
+    gradiente: "from-emerald-500 to-teal-600",
+    icono: "clock",
+    capturas: [
+      { src: "/productos/checklab-landing.webp", titulo: "Landing: checada web, app o reloj Hikvision" },
+      { src: "/productos/checklab-prenomina.webp", titulo: "Pre-nómina: horas, horas extra, faltas y costo de plantilla por semana" },
+      { src: "/productos/checklab-asistencia.webp", titulo: "Asistencia semanal con entradas, salidas y retardos" },
+      { src: "/productos/checklab-mi-jornada.webp", titulo: "Mi jornada: las checadas del día con su ubicación" },
+    ],
+  },
+  {
+    id: "tacomanda",
+    nombre: "Tacomanda",
+    tipo: "App Android",
+    descripcion:
+      "Comandas para taquerías sin internet: la mesera toma la orden en su teléfono y la cocina la ve al instante en otro, conectados por la red WiFi local.",
+    detalle:
+      "La mesera abre cuentas por mesa, toca los productos (cada toque suma uno), divide la preparación cuando hace falta («2 con cebolla, 2 sin») y envía a cocina. La cocina es un monitor pasivo: un ticket por mesa que cambia de color según la espera, sin que el taquero toque nada. Los cobros admiten efectivo o transferencia y pagos parciales. Todo funciona sin internet; solo la activación de la cocina, con un QR, necesita conexión.",
+    caracteristicas: [
+      "Dos roles en dos teléfonos que se hablan por la red WiFi local, sin servidor.",
+      "Monitor de cocina con color por espera: verde, amarillo, rojo y rojo con pulso.",
+      "Dividir preparación: cada grupo con sus modificaciones y su nota.",
+      "Cobro en efectivo o transferencia, con pagos parciales y Deshacer.",
+      "Activación de la licencia con QR (CameraX + ZXing, sin Google Play Services).",
+    ],
+    stack: ["Kotlin", "Jetpack Compose", "Android", "CameraX"],
+    ficha: [
+      { etiqueta: "Plataforma", valor: "Android" },
+      { etiqueta: "Conexión", valor: "Red WiFi local entre los teléfonos; internet solo para la licencia" },
+      { etiqueta: "Licencia", valor: "Activación por QR y consulta periódica, con ventana sin internet" },
+      { etiqueta: "Escáner", valor: "CameraX + ZXing core, con respaldo de código manual" },
+      { etiqueta: "Distribución", valor: "APK firmado por cliente" },
+      { etiqueta: "Sitio", valor: "En línea en tacomanda.com" },
+    ],
+    nota: "Capturas de la app en el emulador: cocina, cuentas abiertas y dividir preparación.",
+    enlace: "https://tacomanda.com/",
+    enlaceTexto: "Abrir Tacomanda",
+    gradiente: "from-orange-500 to-red-500",
+    icono: "mobile",
+    capturas: [
+      { src: "/productos/tacomanda-cocina.webp", titulo: "Cocina: un ticket por mesa, con color por tiempo de espera" },
+      { src: "/productos/tacomanda-cuentas.webp", titulo: "Cuentas abiertas por mesa, con pago parcial" },
+      { src: "/productos/tacomanda-dividir.webp", titulo: "Dividir preparación con sus propias modificaciones" },
+    ],
+  },
+  {
+    id: "urban-stile",
+    nombre: "URBAN STILE",
+    tipo: "E-commerce",
+    descripcion:
+      "Tienda en línea de ropa y tenis urbanos: catálogo con tallas, carrito, pago con Mercado Pago, entregas locales y un panel de administración completo.",
+    detalle:
+      "Hecha para una tienda de Tijuana. El cliente entra con su celular o con Google, arma su carrito por talla y color, elige envío local, punto medio o recoger en tienda —con su pin en el mapa si quiere— y paga con Mercado Pago. El panel recibe los pedidos en tiempo real y el cliente ve cambiar el estado del suyo sin recargar. Desde el panel se administran productos, variantes y stock, categorías, la portada, cupones y reseñas.",
+    caracteristicas: [
+      "Catálogo con filtros y variantes por talla y color, con aviso de stock bajo.",
+      "Pago con Checkout Pro de Mercado Pago; celular verificado antes de pagar.",
+      "Entregas: envío local, punto medio o recoger en tienda, con pin en el mapa.",
+      "Pedidos en tiempo real con Ably, en el panel y en la cuenta del cliente.",
+      "Panel: productos, categorías, portada, cupones, reseñas, clientes y ajustes.",
+    ],
+    stack: ["Go", "React", "PostgreSQL", "Mercado Pago", "Tailwind CSS v4"],
+    ficha: [
+      { etiqueta: "API", valor: "Go (chi + pgx + goose + sqlc) sobre PostgreSQL" },
+      { etiqueta: "Web", valor: "React 19 + Vite + TypeScript + Tailwind CSS v4: tienda y panel /admin" },
+      { etiqueta: "Pagos", valor: "Mercado Pago Checkout Pro, con la cuenta de la tienda" },
+      { etiqueta: "Acceso", valor: "Código por SMS o Google" },
+      { etiqueta: "Tiempo real", valor: "Ably para pedidos nuevos y cambios de estado" },
+    ],
+    nota: "Capturas de la tienda con el catálogo de demostración y del panel de administración.",
+    gradiente: "from-orange-500 to-amber-500",
+    icono: "bag",
+    capturas: [
+      { src: "/productos/urbanstile-tienda.webp", titulo: "Portada de la tienda" },
+      { src: "/productos/urbanstile-catalogo.webp", titulo: "Catálogo con filtros" },
+      { src: "/productos/urbanstile-panel.webp", titulo: "Panel: ventas, pedidos por atender y stock bajo" },
+    ],
+  },
+  {
+    id: "cyc-erp",
+    nombre: "CYC ERP",
+    tipo: "Sistema escolar",
+    descripcion:
+      "Sistema de gestión escolar de punta a punta: alumnos, expediente y kardex, grupos, calificaciones, colegiaturas, exámenes en línea, asistencia e indicadores.",
+    stack: ["Express", "Prisma", "PostgreSQL", "React", "Redux Toolkit", "AXZY UI System", "Playwright"],
+    gradiente: "from-indigo-500 to-primary-600",
+    icono: "school",
+  },
+  {
+    id: "cuotas",
+    nombre: "Cuotas",
+    tipo: "App web",
+    descripcion:
+      "Control de cobranza a pagos: cuentas por cliente con enganche y plan semanal, catorcenal o mensual, calendario de cobros, vencidos y recordatorios automáticos.",
+    stack: ["Node.js", "Express", "Prisma", "PostgreSQL", "React", "AXZY UI System"],
+    gradiente: "from-green-500 to-emerald-600",
+    icono: "money",
+  },
+  {
+    id: "stock",
+    nombre: "Stock",
+    tipo: "En desarrollo",
+    descripcion:
+      "Inventario para almacenes: qué hay, dónde está, cuánto y quién lo movió. API en Kotlin, app de piso para recibir, mover y contar, y web de administración.",
+    stack: ["Kotlin", "Spring Boot", "Kotlin Multiplatform", "React", "AXZY UI System"],
+    gradiente: "from-slate-500 to-primary-600",
+    icono: "boxes",
+  },
+  {
+    id: "agentdeck",
+    nombre: "AgentDeck",
+    tipo: "Proyecto personal",
+    descripcion:
+      "Un Kyocera de 2012 convertido en widget de IA de bolsillo: vibra cuando un agente de código me necesita y muestra cuotas y suscripciones, con preguntas en lenguaje natural.",
+    stack: ["Node.js", "Android 4.0", "ES5", "DeepSeek"],
+    gradiente: "from-fuchsia-500 to-purple-600",
+    icono: "mobile",
   },
 ];

@@ -19,3 +19,6 @@ sketch
 dist
 
 # End of https://www.toptal.com/developers/gitignore/api/react
+
+# Credenciales del deploy por FTP (scripts/deploy-ftp.sh)
+scripts/deploy.env

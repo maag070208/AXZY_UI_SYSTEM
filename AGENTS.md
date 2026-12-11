@@ -14,6 +14,7 @@
 - `pnpm bundle` — build the published package: tsup (JS + `.d.ts`) then `scripts/build-css.mjs` → `dist/`
 - `pnpm build` — **alias of `pnpm bundle`** (tsup + CSS). Trust `package.json`.
 - `pnpm build:app` — build the sandbox into `dist-app/`
+- `pnpm deploy:ftp` — `pnpm build:app` y sube `dist-app/` por FTP (lftp, sin borrar remotos) a `/domains/axzy.dev/public_html` (la carpeta que sirve axzy.dev; el `public_html` de la raíz FTP no es el sitio). Credenciales en `scripts/deploy.env` (gitignored; plantilla en `scripts/deploy.env.example`). `--no-build` sube lo ya compilado.
 - `pnpm test` / `pnpm test:watch` — Vitest. Cubre el motor de pantallas (`src/json-renderer/**/*.test.ts(x)`); el resto se verifica a mano en el sandbox.
 - `pnpm ext:catalog` / `pnpm ext:typecheck` / `pnpm ext:build` / `pnpm ext:package` — VS Code extension in `vscode-extension/` (see below).
 - `pnpm docs:llm` — regenerates the AI documentation: `pnpm ext:catalog` → `docs/llm/` (`catalogo.md` + `catalogo.json`) → `ai/` bundle.
